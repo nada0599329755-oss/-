@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.LoginController"
+            prefWidth="400" prefHeight="250">
+    <children>
+        <VBox alignment="CENTER" spacing="10" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20"
+              AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20">
+            <children>
+                <Label text="تسجيل الدخول" style="-fx-font-size:18; -fx-font-weight:bold;"/>
+                <TextField fx:id="emailField" promptText="البريد الإلكتروني"/>
+                <PasswordField fx:id="passwordField" promptText="كلمة المرور"/>
+                <Button text="تسجيل الدخول" onAction="#handleLogin" prefWidth="150"/>
+                <Hyperlink text="إنشاء حساب جديد" onAction="#openSignUp"/>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.BooksController"
+            prefWidth="800" prefHeight="550">
+    <children>
+        <!-- عنوان الصفحة -->
+        <Label text="إدارة الكتب والمكتبة" layoutX="300" layoutY="20" style="-fx-font-size:20; -fx-font-weight:bold;" />
+
+        <!-- جدول الكتب -->
+        <Label text="قائمة الكتب" layoutX="50" layoutY="50" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+        
+        <TableView fx:id="booksTable" layoutX="50" layoutY="80" prefWidth="700" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="titleCol" text="العنوان" prefWidth="250"/>
+                <TableColumn fx:id="authorCol" text="المؤلف" prefWidth="200"/>
+                <TableColumn fx:id="statusCol" text="الحالة" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <!-- حقول إضافة/تعديل كتاب -->
+        <Label text="إضافة/تعديل كتاب" layoutX="50" layoutY="300" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+        
+        <HBox layoutX="50" layoutY="330" spacing="10">
+            <VBox spacing="5">
+                <Label text="العنوان:"/>
+                <TextField fx:id="titleField" promptText="عنوان الكتاب" prefWidth="200"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="المؤلف:"/>
+                <TextField fx:id="authorField" promptText="اسم المؤلف" prefWidth="200"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="الحالة:"/>
+                <ComboBox fx:id="statusCombo" promptText="الحالة" prefWidth="120"/>
+            </VBox>
+        </HBox>
+
+        <!-- أزرار التحكم -->
+        <HBox layoutX="50" layoutY="380" spacing="10">
+            <Button fx:id="addEditBtn" text="إضافة" onAction="#addOrEditBook" 
+                   style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            <Button text="حذف" onAction="#deleteBook" 
+                   style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+            <Button text="تفريغ الحقول" onAction="#clearFields"/>
+        </HBox>
+
+        <!-- البحث والفرز -->
+        <HBox layoutX="50" layoutY="430" spacing="10">
+            <VBox spacing="5">
+                <Label text="بحث:"/>
+                <TextField fx:id="searchField" promptText="ابحث عن كتاب..." prefWidth="200"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="فرز حسب:"/>
+                <ComboBox fx:id="sortCombo" prefWidth="150" promptText="اختر طريقة الفرز"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text=" "/>
+                <Button text="بحث" onAction="#searchBooks"/>
+            </VBox>
+        </HBox>
+
+        <!-- أزرار العرض -->
+        <HBox layoutX="50" layoutY="480" spacing="10">
+            <Button text="عرض الكل" onAction="#showAllBooks"/>
+            <Button text="الكتب المتاحة فقط" onAction="#showAvailableBooks"/>
+            <Button text="الكتب المعارة" onAction="#showBorrowedBooks"/>
+            <Button text="تحديث البيانات" onAction="#refreshData"/>
+        </HBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.DashboardController"
+            prefWidth="600" prefHeight="400">
+    <top>
+        <Label fx:id="welcomeLabel" text="أهلاً بك!"
+               style="-fx-font-size:16; -fx-font-weight:bold; -fx-padding:10;"/>
+    </top>
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <children>
+                <Button fx:id="booksBtn" text="إدارة الكتب" onAction="#openBooks"/>
+                <Button fx:id="membersBtn" text="إدارة الأعضاء" onAction="#openMembers"/>
+                <Button fx:id="borrowingBtn" text="الإعارة" onAction="#openBorrowing"/>
+                <Button fx:id="logoutBtn" text="تسجيل الخروج" onAction="#logout"/>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
